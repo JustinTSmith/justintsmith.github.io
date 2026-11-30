@@ -64,14 +64,14 @@
 <p>I score 80 on Focus on Others and 80 on Self-Sufficiency. The caring is real and the reaching out never happens. Two strengths, one dead friendship at a time. So a pipeline reads my sent mail and calendar, scores every real relationship on recency, frequency trend, and reciprocity, and tells me who is drifting. Birthday messages draft themselves from actual conversation history. I still do the caring. The system does the reaching.</p>
 <p>I score 28 on Logic and Data against 71 on Thinking Conceptually. Ideas arrive quickly and evaluation of them does not. Left alone I generate fifty ideas, chase whichever one is most emotionally alive, and never rank the other forty-nine. So ideas do not get my attention. They get a queue. At 2am an agent works through everything logged that day: web research, a structured pass on trade-offs and failure modes, synthesis against my knowledge base. By morning each one is a paragraph with a recommendation.</p>
 <p>One sentence I logged that way was about psychiatrist billing in Canada. It came back saying the pain was real, quantified, and structural. That sentence is now a venture with a product requirements document, a bottom-up revenue model, and an agent company building it.</p>
-<p>The full version of this story is <a href="https://github.com/JustinTSmith/systems/blob/main/case-studies/01-assessment-driven-agents.md">The Assessment That Became an Operating System</a>.</p>
+<p>The full version of this story is <a href="https://github.com/JustinTSmith/multi-agent-systems-overview/blob/main/case-studies/01-assessment-driven-agents.md">The Assessment That Became an Operating System</a>.</p>
 <hr>
 <h2>Chapter 3: The memory problem is the real problem</h2>
 <p>There is a moment everyone working with AI daily eventually hits. You open a fresh session and yesterday&#x27;s brilliant collaborator has never met you. The decision you reached at 11pm, the approach you ruled out after an hour of dead ends, the client detail that changes everything: gone. You are paying frontier prices for a colleague with amnesia.</p>
 <p>Multiply that across a fleet and they are not a team, they are a row of strangers, each rediscovering my life from scratch and occasionally contradicting each other before breakfast.</p>
 <p>So four hooks wire memory into every session at the exact moments a session leaks knowledge. Session start pulls prior context. Before any web search, a hook forces a check against my own knowledge base first, which is both a cost decision and a quiet statement about whose judgment accumulates. After tool use, activity syncs back. At session end, an audit runs.</p>
 <p>Then overnight, a synthesis job reads what every agent did that day and writes a brief. Each agent&#x27;s next session starts with it. The coding agent knows what the research agent ruled out. I stopped being the message bus between my own tools.</p>
-<p>I did not write the memory engines. Two open-source projects do that work and I credit them plainly. What I built is the nervous system around them, and that is where every hard problem lived. The full account, including the search that returned confident wrong answers and the knowledge graph that ran for weeks with zero edges, is in <a href="https://github.com/JustinTSmith/systems/blob/main/case-studies/02-memory-spine.md">Every Agent Wakes Up Knowing What the Others Did</a>.</p>
+<p>I did not write the memory engines. Two open-source projects do that work and I credit them plainly. What I built is the nervous system around them, and that is where every hard problem lived. The full account, including the search that returned confident wrong answers and the knowledge graph that ran for weeks with zero edges, is in <a href="https://github.com/JustinTSmith/multi-agent-systems-overview/blob/main/case-studies/02-memory-spine.md">Every Agent Wakes Up Knowing What the Others Did</a>.</p>
 <hr>
 <h2>Chapter 4: Disagreement is the product</h2>
 <p>The single most useful thing I have learned building any of this is also the easiest to steal.</p>
@@ -93,7 +93,7 @@
 <p>I also tested a larger local model. It wrote noticeably better briefs. It also auto-drafted a message to a protected contact, a hard rule violation the smaller model never committed. Better mechanics, worse judgment. Fluency and obedience are not the same axis, and the model that writes better prose is not automatically the one you can leave alone.</p>
 <p>Before any of that I had to choose how to serve these things. On paper the MLX server won: roughly 48 tokens per second against Ollama&#x27;s 32, about 1.5 times faster. I picked the slower one. MLX is single-threaded so concurrent requests hang rather than queue, it dropped about one connection in four under load, and it threw transient errors. Ollama was slower per token and made zero errors across more than eighty calls, with real queuing. A speed advantage you cannot safely parallelize is not an advantage.</p>
 <p>Where the line landed: local handles the mechanical eighty percent. Gathering, formatting, transcription, classification, embeddings. Judgment escalates. And the best pipelines split a single job across the line rather than picking a side. My weekly briefing analyzes the entire newsletter corpus on a local 35B model and passes only the distilled output to a frontier model for the writing. The expensive model never reads the raw pile. Cost lives in the volume, quality lives in the last step.</p>
-<p>Full findings, including the hypothesis I got wrong, are in <a href="https://github.com/JustinTSmith/systems/blob/main/case-studies/05-local-model-routing.md">Cheap Models, Expensive Mistakes</a>.</p>
+<p>Full findings, including the hypothesis I got wrong, are in <a href="https://github.com/JustinTSmith/multi-agent-systems-overview/blob/main/case-studies/05-local-model-routing.md">Cheap Models, Expensive Mistakes</a>.</p>
 <hr>
 <h2>Chapter 6: What broke</h2>
 <p>Every system above has a version of this section, and the sections are more useful than the architecture.</p>
@@ -114,7 +114,7 @@
 <p>But it runs. It has been running for months. And every design decision in it traces back to a specific way I fail, measured rather than assumed, which turns out to be a reasonable way to build software for anyone.</p>
 </main>
 <footer class="wrap">
-  <p>The full architecture map, all case studies, and links to the public code are at <a href="https://github.com/JustinTSmith/systems">github.com/JustinTSmith/systems</a>.</p>
+  <p>The full architecture map, all case studies, and links to the public code are at <a href="https://github.com/JustinTSmith/multi-agent-systems-overview">github.com/JustinTSmith/multi-agent-systems-overview</a>.</p>
   <p style="margin-top:.8rem"><a href="/">Back to justintsmith.github.io</a> &middot; <a href="mailto:justintsmith@gmail.com">justintsmith@gmail.com</a></p>
 </footer>
 </body>
